@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -19,7 +19,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://ruhsmo.in/ruhs-mo-last-minute-revision">
 
-    <!-- Google AdSense -->
+        <!-- Google AdSense -->
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3866203932465817"
         crossorigin="anonymous"></script>
 
@@ -465,19 +465,55 @@
 
                 <ul class="nav-menu" id="nav-menu">
                     <li><a href="index" class="nav-link">Home</a></li>
-                    <li><a href="rajasthan-mo-notification" class="nav-link">Notification</a></li>
-                    <li><a href="rajasthan-mo-syllabus" class="nav-link">Syllabus</a></li>
-                    <li><a href="ruhs-mo-syllabus-analysis" class="nav-link">Syllabus Analysis</a></li>
-                    <li><a href="ruhs-mo-last-minute-revision" class="nav-link active" style="color: var(--blue-primary); font-weight: 700;">Last Minute Revision</a></li>
-                    <li><a href="rajasthan-mo-eligibility" class="nav-link">Eligibility</a></li>
-                    <li><a href="rajasthan-mo-vacancy" class="nav-link">Vacancy</a></li>
-                    <li><a href="rajasthan-mo-cutoff" class="nav-link">Cutoff</a></li>
-                    <li><a href="ruhs-mo-pyqs" class="nav-link">PYQs</a></li>
-                    <li><a href="ruhs-mo-test-series" class="nav-link">Test Series</a></li>
+
+                    <li class="nav-dropdown">
+                        <a href="javascript:void(0)" class="nav-link dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">
+                            <span>Syllabus &amp; Exam</span>
+                            <span class="dropdown-arrow">▾</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="rajasthan-mo-syllabus" class="dropdown-link"><span class="drop-icon">📘</span> Official Syllabus</a></li>
+                            <li><a href="ruhs-mo-syllabus-analysis" class="dropdown-link"><span class="drop-icon">🔬</span> Syllabus Analysis (2013–2024)</a></li>
+                            <li><a href="ruhs-mo-last-minute-revision" class="dropdown-link"><span class="drop-icon">⚡</span> Last Minute Revision (Top 120)</a></li>
+                            <li><a href="rajasthan-mo-exam" class="dropdown-link"><span class="drop-icon">📝</span> Exam Pattern &amp; Scheme</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="javascript:void(0)" class="nav-link dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">
+                            <span>Recruitment</span>
+                            <span class="dropdown-arrow">▾</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="rajasthan-mo-notification" class="dropdown-link"><span class="drop-icon">📢</span> Notification 2026</a></li>
+                            <li><a href="rajasthan-mo-recruitment" class="dropdown-link"><span class="drop-icon">📋</span> Recruitment Guide</a></li>
+                            <li><a href="rajasthan-mo-eligibility" class="dropdown-link"><span class="drop-icon">🎓</span> Eligibility Criteria</a></li>
+                            <li><a href="rajasthan-mo-vacancy" class="dropdown-link"><span class="drop-icon">🏢</span> Vacancy Details</a></li>
+                            <li><a href="rajasthan-mo-cutoff" class="dropdown-link"><span class="drop-icon">📊</span> Cutoff Marks Archive</a></li>
+                            <li><a href="rajasthan-mo-salary" class="dropdown-link"><span class="drop-icon">💰</span> Salary &amp; Pay Level-14</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-dropdown">
+                        <a href="javascript:void(0)" class="nav-link dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">
+                            <span>PYQs &amp; Tests</span>
+                            <span class="dropdown-arrow">▾</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="ruhs-mo-pyqs" class="dropdown-link"><span class="drop-icon">📚</span> All Previous Year Papers</a></li>
+                            <li><a href="ruhs-mo-pyq-2024" class="dropdown-link"><span class="drop-icon">📄</span> RUHS MO 2024 Paper</a></li>
+                            <li><a href="ruhs-mo-pyq-2022" class="dropdown-link"><span class="drop-icon">📄</span> RUHS MO 2022 Paper</a></li>
+                            <li><a href="ruhs-mo-pyq-2020" class="dropdown-link"><span class="drop-icon">📄</span> RUHS MO 2020 Paper</a></li>
+                            <li><a href="ruhs-mo-test-series" class="dropdown-link"><span class="drop-icon">🎯</span> Online Mock Test Series</a></li>
+                        </ul>
+                    </li>
+
+                    <li><a href="rajasthan-mo-faq" class="nav-link">FAQs</a></li>
                 </ul>
 
                 <div class="nav-actions">
-                    <div class="mobile-toggle" id="mobile-toggle">☰</div>
+                    <a href="ruhs-mo-test-series" class="btn-header-cta">Mock Tests</a>
+                    <div class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Navigation">☰</div>
                 </div>
             </div>
         </nav>
@@ -2462,20 +2498,48 @@
 
     <!-- Interactive Scripts -->
     <script>
-        // Mobile Navigation Toggle
+                // Mobile Toggle Menu & Dropdowns
         const mobileToggle = document.getElementById('mobile-toggle');
         const navMenu = document.getElementById('nav-menu');
 
         if (mobileToggle && navMenu) {
-            mobileToggle.addEventListener('click', () => {
+            mobileToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
                 navMenu.classList.toggle('active');
             });
 
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', () => {
+            document.addEventListener('click', (e) => {
+                if (!navMenu.contains(e.target) && !mobileToggle.contains(e.target)) {
                     navMenu.classList.remove('active');
-                });
+                    document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('active'));
+                }
             });
+        }
+
+        // Dropdown toggle on mobile
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const parent = toggle.closest('.nav-dropdown');
+                if (parent) {
+                    const wasActive = parent.classList.contains('active');
+                    document.querySelectorAll('.nav-dropdown').forEach(d => {
+                        if (d !== parent) d.classList.remove('active');
+                    });
+                    parent.classList.toggle('active', !wasActive);
+                    toggle.setAttribute('aria-expanded', !wasActive ? 'true' : 'false');
+                }
+            });
+        });
+
+        // Close mobile menu on actual link click
+        document.querySelectorAll('.dropdown-link, .nav-menu > li > a:not(.dropdown-toggle)').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navMenu) navMenu.classList.remove('active');
+                document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('active'));
+            });
+        }););
         }
 
         // FAQ Accordions Logic
