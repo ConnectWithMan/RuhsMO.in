@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -73,6 +73,56 @@
 
     <!-- Link to Stylesheet -->
     <link rel="stylesheet" href="style.css">
+    <style>
+        .pyq-hero {
+            padding: 24px 0 28px;
+        }
+        .pyq-hero-inner {
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .pyq-hero-breadcrumbs {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        .pyq-hero-breadcrumbs a {
+            color: var(--blue-primary);
+            text-decoration: none;
+        }
+        .pyq-hero-breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+        .pyq-hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .pyq-hero .hero-subtitle {
+            margin-bottom: 24px;
+        }
+        @media (max-width: 768px) {
+            .pyq-hero {
+                padding: 18px 0 22px;
+            }
+            .pyq-hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -144,25 +194,39 @@
     </header>
 
     <!-- 2. Subpage Hero Banner -->
-    <section class="hero-section" id="home">
+    <section class="hero-section pyq-hero subpage-hero" id="home">
         <div class="main-wrapper">
-            <div style="max-width: 860px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center;">
-                <div class="hero-tag">
-                    <span>📚 PREVIOUS YEAR PAPERS ARCHIVE</span>
+            <div class="pyq-hero-inner">
+                <div class="pyq-hero-breadcrumbs">
+                    <a href="index">Home</a> &rsaquo;
+                    <span>PYQ Papers Archive</span>
                 </div>
-                <h1 class="hero-title" style="font-size: clamp(2rem, 5.5vw, 3rem);">
-                    RUHS MO <span>PYQs & Papers</span>
+                <div class="hero-tag">
+                    <span>📚 OFFICIAL PREVIOUS YEAR PAPERS</span>
+                </div>
+                <h1 class="hero-title" style="font-size: clamp(2rem, 5vw, 3rem);">
+                    RUHS MO <span>PYQs &amp; Solved Papers</span>
                 </h1>
-                <p class="hero-subtitle" style="font-size: 1.1rem; max-width: 760px;">
-                    Access year-wise RUHS Medical Officer previous year question papers with answer keys, subject weightage breakdown, and timed exam practice.
+                <p class="hero-subtitle" style="font-size: 1.08rem; max-width: 740px;">
+                    Practice year-wise Rajasthan Medical Officer question papers with verified official answer keys, in-depth clinical explanations, and subject-wise weightage analysis.
                 </p>
-                <div class="hero-cta-group" style="justify-content: center;">
-                    <a href="https://t.me/nextmoneetpg" target="_blank" class="btn-primary-hero" style="background-color: var(--telegram-color);">
-                        <span>Join Telegram Channel</span> &rarr;
-                    </a>
-                    <a href="ruhs-mo-test-series" class="btn-secondary-hero">
-                        <span>🏆 Take Mock Test Series</span>
-                    </a>
+                <div class="pyq-hero-stats">
+                    <div class="analysis-stat-card">
+                        <div class="num">3</div>
+                        <div class="label">Official Papers</div>
+                    </div>
+                    <div class="analysis-stat-card stat-purple">
+                        <div class="num">300</div>
+                        <div class="label">Solved MCQs</div>
+                    </div>
+                    <div class="analysis-stat-card stat-emerald">
+                        <div class="num">100%</div>
+                        <div class="label">Verified Keys</div>
+                    </div>
+                    <div class="analysis-stat-card stat-amber">
+                        <div class="num">120m</div>
+                        <div class="label">Exam Pattern</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -532,8 +596,7 @@
                 if (navMenu) navMenu.classList.remove('active');
                 document.querySelectorAll('.nav-dropdown').forEach(d => d.classList.remove('active'));
             });
-        }););
-        }
+        });
 
         // FAQ Accordions Logic
         const faqTriggers = document.querySelectorAll('.faq-btn-trigger');

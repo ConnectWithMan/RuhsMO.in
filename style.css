@@ -157,6 +157,14 @@ a {
     text-decoration: none;
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2.5px solid var(--blue-primary);
+    outline-offset: 2px;
+}
+
 /* ==========================================================================
    Top Announcement Bar
    ========================================================================== */
@@ -223,14 +231,13 @@ a {
 .navbar {
     position: sticky;
     top: 0;
-    background-color: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 2px solid transparent;
-    border-image: linear-gradient(90deg, #1d4ed8, #6d28d9, #0e7490, #1d4ed8) 1;
-    padding: 14px 0;
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(203, 213, 225, 0.85);
+    padding: 13px 0;
     z-index: 1000;
-    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.05);
 }
 
 .nav-container {
@@ -1340,8 +1347,8 @@ a {
 }
 
 .dates-table tr:hover td {
-    background: #eff6ff;
-    color: var(--blue-primary);
+    background: #f1f6ff;
+    color: var(--text-heading);
 }
 
 /* High-Contrast Status Badges */
@@ -2544,4 +2551,131 @@ a {
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+/* ==========================================================================
+   Shared Subpage Hero Layout (No-Button Clean Header)
+   ========================================================================== */
+.subpage-hero {
+    padding: 24px 0 28px;
+}
+
+.subpage-hero-inner {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.subpage-breadcrumbs {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.subpage-breadcrumbs a {
+    color: var(--blue-primary);
+    text-decoration: none;
+}
+
+.subpage-breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+.subpage-hero .hero-tag,
+.subpage-hero .revision-hero-badge {
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    font-size: 0.76rem;
+}
+
+.subpage-hero .hero-title {
+    margin-bottom: 10px !important;
+    font-size: clamp(1.75rem, 4vw, 2.45rem) !important;
+}
+
+.subpage-hero .hero-subtitle {
+    margin-bottom: 14px !important;
+    font-size: 0.98rem !important;
+    line-height: 1.5 !important;
+}
+
+.subpage-hero .analysis-stat-card {
+    padding: 12px 12px;
+}
+
+.subpage-hero .analysis-stat-card .num {
+    font-size: 1.55rem;
+}
+
+.subpage-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    width: 100%;
+    margin-top: 2px;
+}
+
+.subpage-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.subpage-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: var(--radius-full);
+    background: var(--bg-surface);
+    border: 1.5px solid var(--border-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-heading);
+    box-shadow: var(--shadow-subtle);
+}
+
+@media (max-width: 768px) {
+    .subpage-hero {
+        padding: 18px 0 22px;
+    }
+    .subpage-hero-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+.kbd-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+}
+
+.kbd-hint kbd {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-heading);
 }

@@ -143,7 +143,7 @@
         /* Compact Page Header */
         .page-header-bar {
             background: linear-gradient(135deg, #1e3a5f 0%, #1e40af 50%, #4f46e5 100%);
-            padding: 32px 0 28px;
+            padding: 20px 0 18px;
             color: #ffffff;
             border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
@@ -870,6 +870,7 @@
                             &rarr;</button>
                         <button type="button" class="btn-nav-outline" id="prev-btn">&larr; Previous</button>
                         <button type="button" class="btn-nav-outline" id="restart-btn">&#x21bb; Restart</button>
+                        <span class="kbd-hint" style="margin-left:auto;"><kbd>←</kbd> <kbd>→</kbd> Navigate</span>
                     </div>
 
                     <!-- Detailed Explanation Card -->
@@ -2968,6 +2969,7 @@
 
             updateScoreSummary();
             updatePaletteUI();
+            saveProgress();
         }
 
         function renderFeedback(isCorrect) {
@@ -3031,6 +3033,7 @@
 
             updateScoreSummary();
             updatePaletteUI();
+            saveProgress();
         });
 
         nextBtn.addEventListener('click', () => {
@@ -3058,7 +3061,44 @@
             loadQuestion(currentQuestion);
         });
 
+
+        const STORAGE_KEY = 'ruhsmo_pyq_2024_v1';
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    currentQuestion,
+                    score,
+                    questionStatus
+                }));
+            } catch (e) {}
+        }
+        function loadProgress() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (Array.isArray(saved.questionStatus) && saved.questionStatus.length === quizData.length) {
+                    questionStatus.splice(0, questionStatus.length, ...saved.questionStatus);
+                    score = typeof saved.score === 'number' ? saved.score : questionStatus.filter(s => s === true).length;
+                    if (typeof saved.currentQuestion === 'number' && saved.currentQuestion >= 0 && saved.currentQuestion < quizData.length) {
+                        currentQuestion = saved.currentQuestion;
+                    }
+                }
+            } catch (e) {}
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+            if (e.key === 'ArrowLeft' && currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+            } else if (e.key === 'ArrowRight' && currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion(currentQuestion);
+            }
+        });
+
         // Initialize on page load
+        loadProgress();
         initPalette();
         loadQuestion(currentQuestion);
     </script>
